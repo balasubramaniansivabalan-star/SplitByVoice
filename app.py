@@ -57,6 +57,13 @@ class AppHandler(SimpleHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
 
+    def do_GET(self):
+        # Lets the front end detect that the transcription server is available
+        # (on static hosting such as GitHub Pages this route doesn't exist, so it uses browser speech).
+        if self.path.split("?")[0] == "/api/health":
+            return self.send_json(200, {"ok": True, "provider": stt_provider()})
+        return super().do_GET()
+
     def do_POST(self):
         if self.path != "/api/transcribe":
             return self.send_json(404, {"error": "Not found"})

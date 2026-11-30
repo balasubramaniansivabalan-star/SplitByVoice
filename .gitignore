@@ -10,3 +10,6 @@ __pycache__/
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Large demo video (upload to YouTube instead)
+submission/*.mp4

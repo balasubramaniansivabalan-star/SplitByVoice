@@ -22,7 +22,42 @@ async function startRecording(){
   source.connect(processor); processor.connect(mute); mute.connect(ctx.destination);
   rec={stream,ctx,source,processor,chunks,sampleRate:ctx.sampleRate};
 }
+// ---- Speech engine selection ----
+// 'server'  : app.py is running -> record PCM and transcribe with Whisper (or Wispr) on the server.
+// 'browser' : static hosting (e.g. GitHub Pages) -> the browser's built-in speech recognition (Chrome/Edge).
+let speechEngine=null;
+const BrowserSR=window.SpeechRecognition||window.webkitSpeechRecognition;
+async function detectSpeechEngine(){
+  if(speechEngine)return speechEngine;
+  try{const r=await fetch('/api/health',{cache:'no-store'});if(r.ok&&(await r.json()).ok)return speechEngine='server'}catch{}
+  return speechEngine=BrowserSR?'browser':'none';
+}
+let recognizer=null; // browser SpeechRecognition session
+function startBrowserRecognition(){
+  const r=new BrowserSR();
+  r.lang='en-IN'; r.continuous=true; r.interimResults=true; r.maxAlternatives=1;
+  Object.assign(r,{finalText:'',interimText:'',error:null,ended:false});
+  r.onresult=e=>{let fin='',int='';for(const res of e.results){if(res.isFinal)fin+=res[0].transcript+' ';else int+=res[0].transcript}r.finalText=fin;r.interimText=int};
+  r.onerror=e=>{r.error=e.error};
+  r.onend=()=>{r.ended=true;r.resolveEnd?.()};
+  recognizer=r; r.start();
+}
+function stopBrowserRecognition(){
+  const r=recognizer; recognizer=null;
+  if(!r)return Promise.reject(new Error('Recorder is not running'));
+  return new Promise(resolve=>{
+    const done=()=>resolve(r);
+    if(r.ended)return done();
+    r.resolveEnd=done; try{r.stop()}catch{done()}
+    setTimeout(done,4000); // never hang if the browser doesn't fire "end"
+  }).then(r=>{
+    const text=(r.finalText+' '+r.interimText).replace(/\s+/g,' ').trim();
+    if(!text&&r.error&&r.error!=='no-speech'&&r.error!=='aborted')throw new Error(r.error==='not-allowed'||r.error==='service-not-allowed'?'Microphone access was blocked. Allow the mic in your browser and try again.':`Speech recognition error: ${r.error}`);
+    return text;
+  });
+}
 function discardRecording(){
+  if(recognizer){const r=recognizer;recognizer=null;r.onend=null;try{r.abort()}catch{}}
   if(!rec)return;
   const r=rec; rec=null;
   r.processor.onaudioprocess=null;
@@ -65,15 +100,26 @@ async function transcribe(recording){
 }
 async function beginHomeRecording(){
   setState({modal:{type:'recording',kind:'home'}});
-  try{await startRecording()}
+  try{
+    const engine=await detectSpeechEngine();
+    if(engine==='server')await startRecording();
+    else if(engine==='browser')startBrowserRecognition();
+    else throw new Error('this browser has no speech recognition. Please open the app in Chrome or Edge.');
+  }
   catch(err){discardRecording(); setState({modal:{type:'home-error',message:err.name==='NotAllowedError'?'Microphone access was blocked. Allow the mic in your browser and try again.':`Could not start the microphone: ${err.message}`}})}
 }
 async function finishHomeRecording(){
   setState({modal:{type:'transcribing'}});
   try{
-    const recording=await stopRecording();
-    if(recording.samples.length<recording.sampleRate*0.3)throw new Error('Recording was too short. Tap the mic, speak, then tap Stop.');
-    const result=await transcribe(recording);
+    let result;
+    if(speechEngine==='browser'){
+      result={text:await stopBrowserRecognition(),detected_language:'en-IN'};
+      if(!result.text)throw new Error('No speech was recognised. Tap the mic, speak clearly, then tap Stop.');
+    }else{
+      const recording=await stopRecording();
+      if(recording.samples.length<recording.sampleRate*0.3)throw new Error('Recording was too short. Tap the mic, speak, then tap Stop.');
+      result=await transcribe(recording);
+    }
     if(state.modal?.type!=='transcribing')return; // user navigated away
     const transcript=(result.text||'').trim();
     const draft=window.SplitByVoiceParser?.parseCreateGroup(transcript);
@@ -96,7 +142,7 @@ function pptGroupCard(g){const net=myBalance(g);return `<button class="ppt-group
   <div>${net<0?`You are owed <span class="ppt-amount-good">${money(-net)}</span>`:`You Owe <span class="${net>0?'ppt-amount-bad':'ppt-amount-good'}">${money(net)}</span>`}</div>
 </button>`}
 function homePreview(){const m=state.modal;
-  if(m?.type==='transcribing')return `<div class="ppt-stream-preview" aria-live="polite"><div class="stream-line stream-title">Transcribing with Wispr…</div><div class="stream-line stream-instruction home-status">Hold on while we turn your voice into text.</div></div>`;
+  if(m?.type==='transcribing')return `<div class="ppt-stream-preview" aria-live="polite"><div class="stream-line stream-title">Transcribing your voice…</div><div class="stream-line stream-instruction home-status">Hold on while we turn your voice into text.</div></div>`;
   if(m?.type==='home-transcript')return `<div class="ppt-stream-preview" aria-live="polite"><div class="stream-line stream-title">You said${m.language?` <span class="home-lang">${esc(m.language)}</span>`:''}</div><div class="stream-line stream-quote home-transcript">${m.transcript?`“${esc(m.transcript)}”`:'<em>No speech detected. Tap the mic and try again.</em>'}</div></div>`;
   if(m?.type==='home-error')return `<div class="ppt-stream-preview" aria-live="assertive"><div class="stream-line stream-title home-error">Couldn't transcribe</div><div class="stream-line stream-instruction">${esc(m.message)}</div></div>`;
   return `<div class="ppt-stream-preview" aria-live="polite"><div class="stream-line stream-title"></div><div class="stream-line stream-instruction"></div><div class="stream-line stream-quote"></div></div>`;

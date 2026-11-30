@@ -205,7 +205,8 @@
     if (/\b(?:i|we)\s+(?:have\s+|had\s+|already\s+|just\s+)?(?:paid|spent|pay|gave|covered)\b|\bpaid\s+by\s+(?:me|myself)\b|\bmy\s+(?:treat|card)\b|\b(?:naan|nan|na)\b[^.]*\b(?:pay\s+pann|kuduth|koduth|kattin|paid)/i.test(t)) return "You";
     const m = t.match(/\bpaid\s+by\s+([A-Za-z]+(?:\s+[A-Z][a-z]+)?)/i)
       || t.match(/\b([A-Z][a-z]+)\s+(?:has\s+|had\s+|already\s+)?(?:paid|covered|spent)\b/)
-      || t.match(/\b([A-Z][a-z]+)\s+pay\s+(?:pannan|pannaan|panna|pannar|pannanga|pannunaan)\b/i);
+      // Tanglish "Karthi pay pannan" (Whisper may spell the verb pannan / pandan / panninaan / kuduthan ...)
+      || t.match(/\b([A-Za-z]+)\s+(?:pay|paid)\s+(?:pann\w*|pand\w*|kuduth\w*|koduth\w*|kattin\w*)\b/i);
     if (m && !/^(?:i|we|you|me)$/i.test(m[1])) {
       const name = m[1].trim();
       const member = (members || []).find(x => x.toLowerCase() === name.toLowerCase() || x.toLowerCase().split(" ")[0] === name.toLowerCase());

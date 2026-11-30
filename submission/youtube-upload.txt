@@ -1,0 +1,22 @@
+TITLE
+SplitByVoice – Split group expenses by speaking (English, Tamil, Tanglish) | Hackathon demo
+
+DESCRIPTION
+SplitByVoice turns one spoken sentence into a group or a split expense: "Add dinner expense of 2000 rupees to the Kochi Trip group, I paid, split equally."
+
+In this 2.5-minute demo:
+0:00 What SplitByVoice is
+0:15 Create a group by voice ("Create Kochi Trip group, and add Karthi, Priya and Venkat")
+0:58 Add an expense by voice: 7 fields filled from one sentence
+1:38 Tanglish: "Kochi Trip group la, taxi ku 600 rupees. Karthi pay pannan."
+2:05 Balances update instantly
+2:17 Summary
+
+How it works: the browser records the mic, an open-source Whisper model (large-v3-turbo) transcribes it on the laptop GPU in about a second, and a parser fills an editable confirmation form. Wispr Flow API is supported as an alternative speech provider.
+
+Note: for a clean recording, the spoken commands were played into the app's microphone stream as recorded voice clips (Windows text-to-speech). Everything after the mic (transcription, parsing, forms, saving, balances) is the real app running live.
+
+Code: https://github.com/balasubramaniansivabalan-star/SplitByVoice
+
+VISIBILITY
+Public (or Unlisted) – the submission page requires the link to stay public and working until 2 Dec.

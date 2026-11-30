@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>SplitByVoice · Pitch Deck</title>
+<style>
+  @page { size: 13.333in 7.5in; margin: 0; }
+  :root { --ink:#1f1b3a; --muted:#5d5878; --purple:#5b43d6; --purple-soft:#efeaff; --line:#e4def9; --green:#12924a; --orange:#e8710a; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  body { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .slide { width: 13.333in; height: 7.5in; padding: 0.6in 0.75in 0.55in; position: relative; overflow: hidden; page-break-after: always; break-after: page; display: flex; flex-direction: column; }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+  .kicker { font-size: 13pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--purple); }
+  h1 { font-size: 34pt; line-height: 1.1; margin: 8px 0 18px; letter-spacing: -.01em; }
+  h2 { font-size: 16pt; margin: 0 0 8px; }
+  p, li { font-size: 15pt; line-height: 1.45; color: var(--muted); }
+  p { margin: 0 0 12px; }
+  ul { margin: 0; padding-left: 1.1em; }
+  li { margin: 0 0 8px; }
+  b, strong { color: var(--ink); }
+  .cols { display: grid; gap: 28px; flex: 1; align-content: start; }
+  .c2 { grid-template-columns: 1fr 1fr; } .c3 { grid-template-columns: 1fr 1fr 1fr; }
+  .box { border: 2px solid var(--line); border-radius: 18px; padding: 20px 22px; background: #fbfaff; }
+  .box h2 { color: var(--purple); }
+  .box li, .box p { font-size: 13.5pt; }
+  .footer { position: absolute; left: .75in; right: .75in; bottom: .28in; display: flex; justify-content: space-between; font-size: 10pt; color: #9a96b0; }
+  .quote { border-left: 5px solid var(--purple); padding: 10px 18px; background: var(--purple-soft); border-radius: 0 12px 12px 0; font-size: 15pt; color: var(--ink); margin: 0 0 10px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13pt; }
+  th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--muted); }
+  th { color: var(--ink); font-size: 12pt; text-transform: uppercase; letter-spacing: .06em; }
+  td b { color: var(--ink); }
+  .flow { display: flex; align-items: stretch; gap: 10px; margin: 0 0 16px; }
+  .flow div { flex: 1; border: 2px solid var(--line); border-radius: 14px; padding: 12px 12px; background: #fbfaff; font-size: 12pt; color: var(--muted); line-height: 1.35; }
+  .flow div b { display: block; font-size: 12.5pt; margin-bottom: 4px; color: var(--purple); }
+  .arrow { flex: 0 0 auto !important; border: 0 !important; background: none !important; align-self: center; font-size: 20pt; color: var(--purple) !important; padding: 0 !important; }
+  .phase { border-left: 4px solid var(--purple); padding: 4px 0 4px 16px; margin-bottom: 14px; }
+  .phase h2 { margin-bottom: 4px; }
+  .phase p { font-size: 13.5pt; margin: 0; }
+  .tag { display: inline-block; font-size: 10.5pt; font-weight: 700; color: var(--purple); background: var(--purple-soft); border-radius: 999px; padding: 2px 10px; margin-left: 6px; vertical-align: middle; }
+  /* title slide */
+  .title { justify-content: center; align-items: center; text-align: center; background: radial-gradient(circle at 50% 30%, #fff 0, #f4f0ff 60%, #e9e2ff 100%); }
+  .title img { width: 3.6in; }
+  .title .lead { font-size: 22pt; color: var(--ink); margin: 18px 0 8px; font-weight: 600; }
+  .title .sub { font-size: 15pt; color: var(--muted); max-width: 9in; }
+  .title .links { margin-top: 26px; font-size: 13pt; color: var(--purple); }
+</style>
+</head>
+<body>
+
+<!-- 1. Title -->
+<section class="slide title">
+  <img src="../ppt_assets/image1.png" alt="SplitByVoice logo: Voice it and Split it" />
+  <div class="lead">Split group expenses by speaking: in English, Tamil or Tanglish.</div>
+  <div class="sub">Say “Add dinner expense of 2,000 rupees to Kochi Trip, I paid” and SplitByVoice turns that one sentence into a saved, split expense, after you confirm it.</div>
+  <div class="links">github.com/balasubramaniansivabalan-star/SplitByVoice</div>
+</section>
+
+<!-- 2. Problem -->
+<section class="slide">
+  <div class="kicker">The problem</div>
+  <h1>Logging a shared expense is a typing chore, so people put it off</h1>
+  <div class="cols c2">
+    <div>
+      <p><b>Every expense is a small form.</b> To record one dinner, someone has to fill in a description, the amount, the group, who paid, how to split it, the date and a category: seven fields, typed on a phone, usually at the table or in a taxi.</p>
+      <p><b>So expenses get logged late, or never.</b> People promise to “add it later”, forget amounts and who paid, and the trip ends with a confusing settle-up conversation.</p>
+    </div>
+    <div>
+      <p><b>The apps assume you think in typed English.</b> Many people in Tamil Nadu naturally speak a mix of Tamil and English (“Tanglish”): <i>“taxi-ku 600 rupees, Karthi pay pannan.”</i> Expense apps make them translate that into form fields.</p>
+      <p><b>Typing is the hardest part for many users.</b> Parents, older relatives and anyone who is not comfortable with a phone keyboard would rather just say what happened.</p>
+    </div>
+  </div>
+  <div class="footer"><span>SplitByVoice · Voice it and Split it</span><span>2</span></div>
+</section>
+
+<!-- 3. Users -->
+<section class="slide">
+  <div class="kicker">Who it is for</div>
+  <h1>People who share money in groups and would rather talk than type</h1>
+  <div class="cols c3">
+    <div class="box"><h2>Friends on trips</h2><ul><li>Weekend trips and holidays (“Kochi Trip”, “Ooty Weekend”).</li><li>Many small expenses per day: food, taxis, tickets, stays.</li><li>Moment of need: right after someone pays, hands busy, noisy place.</li></ul></div>
+    <div class="box"><h2>Flatmates and hostel groups</h2><ul><li>Recurring shared costs: rent, groceries, electricity, Wi-Fi.</li><li>Want a running balance without arguing about who paid last.</li><li>Often students and early-career professionals in Indian cities.</li></ul></div>
+    <div class="box"><h2>Families and office groups</h2><ul><li>Family functions, office lunches, gifts and contributions.</li><li>Includes people who are uncomfortable typing in English.</li><li>Speaking Tamil or Tanglish is the natural way to describe it.</li></ul></div>
+  </div>
+  <p style="margin-top:14px"><b>First target:</b> Tamil-speaking friend groups and flatmates who already split costs informally on chat and UPI, and want a faster, fairer record.</p>
+  <div class="footer"><span>SplitByVoice · Voice it and Split it</span><span>3</span></div>
+</section>
+
+<!-- 4. Solution -->
+<section class="slide">
+  <div class="kicker">The solution</div>
+  <h1>One sentence in, a confirmed group or expense out</h1>
+  <div class="cols c2">
+    <div>
+      <p class="quote">“Create Kochi Trip group, and add Karthi, Priya and Venkat.”</p>
+      <p>→ Group name <b>Kochi Trip</b>, people <b>You, Karthi, Priya, Venkat</b>, shown in an editable confirmation form. Confirm saves the group.</p>
+      <p class="quote">“Add dinner expense of 2,000 rupees to the Kochi Trip group. I paid the full amount, split it equally.”</p>
+      <p>→ Description <b>Dinner</b>, group <b>Kochi Trip</b>, paid by <b>You</b>, split <b>equally, ₹500.00 each</b>, date <b>Today</b>, category <b>Food</b>, total <b>₹2,000.00</b>.</p>
+    </div>
+    <div>
+      <p class="quote">“Kochi Trip group la, taxi ku 600 rupees. Karthi pay pannan.”</p>
+      <p>→ <b>Taxi</b>, <b>₹600</b>, paid by <b>Karthi</b> (matched to the group’s members), category <b>Travel</b>.</p>
+      <h2 style="margin-top:18px">Design principles</h2>
+      <ul>
+        <li><b>Never save silently.</b> Every voice command opens a confirmation form; every field stays editable.</li>
+        <li><b>Validate against real data.</b> Unknown groups or payers who are not group members are flagged before saving.</li>
+        <li><b>Balances update instantly</b> on the Groups screen (“You are owed ₹1,350.00”).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer"><span>SplitByVoice · Voice it and Split it</span><span>4</span></div>
+</section>
+
+<!-- 5. How it works -->
+<section class="slide">
+  <div class="kicker">How it works</div>
+  <h1>On-device speech-to-text, then a parser built for expenses</h1>
+  <div class="flow">
+    <div><b>1 · Record</b>Browser microphone captures raw audio and converts it to 16 kHz mono WAV.</div>
+    <div class="arrow">→</div>
+    <div><b>2 · Transcribe</b>Open-source Whisper large-v3-turbo on the local GPU (CPU fallback). Wispr Flow API is a drop-in alternative.</div>
+    <div class="arrow">→</div>
+    <div><b>3 · Understand</b>Parser detects the intent (create group or add expense) and extracts names, amounts, payer, date and category.</div>
+    <div class="arrow">→</div>
+    <div><b>4 · Confirm</b>Editable form, checked against existing groups and members.</div>
+    <div class="arrow">→</div>
+    <div><b>5 · Save</b>Expense stored; group balances recalculated.</div>
+  </div>
+  <div class="cols c2">
+    <div class="box"><h2>What the parser understands</h2><ul>
+      <li>Amounts: “₹2,000”, “Rs. 2000”, “2.5k”, “two thousand five hundred rupees”.</li>
+      <li>Payers: “I paid”, “paid by Priya”, Tanglish “Karthi pay pannan”.</li>
+      <li>Dates: today, yesterday, weekdays, “5th December”, dd/mm/yyyy.</li>
+      <li>Categories: Food, Travel, Stay, Groceries, Entertainment, Shopping, Bills.</li>
+    </ul></div>
+    <div class="box"><h2>Engineering choices</h2><ul>
+      <li>The API key (if Wispr is used) stays on the server; the browser never sees it.</li>
+      <li>Speech provider is a setting: <b>STT_PROVIDER=local</b> or <b>wispr</b>.</li>
+      <li>No build step: plain HTML/CSS/JavaScript front end and a small Python server.</li>
+    </ul></div>
+  </div>
+  <div class="footer"><span>SplitByVoice · Voice it and Split it</span><span>5</span></div>
+</section>
+
+<!-- 6. Evidence -->
+<section class="slide">
+  <div class="kicker">What works today</div>
+  <h1>A working prototype, measured on a normal laptop</h1>
+  <table>
+    <tr><th style="width:34%">Check</th><th>Result</th></tr>
+    <tr><td><b>Transcription speed (GPU)</b></td><td>About 0.8–1.3 seconds per spoken command with Whisper large-v3-turbo on an NVIDIA RTX 4050 laptop GPU (after a one-time warm-up).</td></tr>
+    <tr><td><b>Transcription speed (CPU only)</b></td><td>About 4.5 seconds per sentence with the smaller Whisper “small” model, so it still works without a GPU.</td></tr>
+    <tr><td><b>Transcription accuracy (demo commands)</b></td><td>All three demo commands, including the Tanglish one, were transcribed with the right words, names and amounts.</td></tr>
+    <tr><td><b>Parser test suite</b></td><td>24 of 24 test sentences pass: 12 create-group phrasings and 12 add-expense phrasings, including Tanglish and amounts said in words.</td></tr>
+    <tr><td><b>End-to-end flow</b></td><td>Voice → transcript → confirmation form → saved group / expense → updated balance, recorded in the demo video.</td></tr>
+    <tr><td><b>Privacy</b></td><td>With the local model, audio is processed on the device; nothing is sent to a cloud speech service and there is no per-minute cost.</td></tr>
+  </table>
+  <div class="footer"><span>SplitByVoice · Voice it and Split it</span><span>6</span></div>
+</section>
+
+<!-- 7. Dependencies -->
+<section class="slide">
+  <div class="kicker">What it depends on</div>
+  <h1>Dependencies and risks, with what we do about each</h1>
+  <table>
+    <tr><th style="width:26%">Depends on</th><th style="width:37%">Risk</th><th>Mitigation</th></tr>
+    <tr><td><b>Speech-to-text quality for Tamil and Tanglish</b></td><td>Whisper’s Tamil accuracy is good but not perfect; Tanglish can come back in Tamil script or with odd spellings (“pannan” vs “pandan”).</td><td>Language can be pinned (STT_LANGUAGE); parser accepts spelling variants; Wispr Flow API or Indic-specialised models (AI4Bharat IndicConformer, Sarvam) can be swapped in.</td></tr>
+    <tr><td><b>Compute for the model</b></td><td>Fast results need a GPU; CPU is ~4.5 s per sentence.</td><td>Automatic GPU → CPU fallback; for hosting, one shared GPU server or a hosted speech API.</td></tr>
+    <tr><td><b>Wispr Flow API access</b></td><td>API keys need organisation approval, which we did not get in time.</td><td>Integration is already built behind a setting; the app runs fully on the open-source model meanwhile.</td></tr>
+    <tr><td><b>Rule-based understanding</b></td><td>Unusual phrasings may miss a field.</td><td>Confirmation form is always editable; next step is an LLM fallback when the rules are unsure.</td></tr>
+    <tr><td><b>Browser and storage</b></td><td>Mic needs HTTPS when hosted; data is in one browser (localStorage), so groups are not yet shared between friends.</td><td>HTTPS hosting and a small backend with accounts and sync are the first launch milestones.</td></tr>
+  </table>
+  <div class="footer"><span>SplitByVoice · Voice it and Split it</span><span>7</span></div>
+</section>
+
+<!-- 8. Launch plan -->
+<section class="slide">
+  <div class="kicker">Launch plan</div>
+  <h1>From hackathon prototype to friend groups actually using it</h1>
+  <div class="cols c2">
+    <div>
+      <div class="phase"><h2>Phase 0 · Now <span class="tag">done</span></h2><p>Working prototype: voice create-group and add-expense in English, Tamil and Tanglish; on-device Whisper; balances. Code public on GitHub.</p></div>
+      <div class="phase"><h2>Phase 1 · Next 4–6 weeks</h2><p>Host over HTTPS with a shared speech server. Accounts and sync so every member sees the same group. Unequal splits and “split between me and Karthi”. Settle-up screen.</p></div>
+      <div class="phase"><h2>Phase 2 · Pilot (following 4 weeks)</h2><p>5–10 real friend groups, flatmates and hostel rooms in Tamil Nadu. Weekly feedback calls; fix the phrasings people really use.</p></div>
+    </div>
+    <div>
+      <div class="phase"><h2>Phase 3 · Grow</h2><p>Installable mobile web app (PWA), UPI settle-up links, Tamil-script interface, then more Indian languages (Hindi, Telugu, Kannada, Malayalam).</p></div>
+      <div class="box" style="margin-top:6px"><h2>How we will measure the pilot</h2><ul>
+        <li>Share of expenses logged by voice instead of typing.</li>
+        <li>Fields corrected per expense on the confirmation form.</li>
+        <li>Seconds from tapping the mic to a saved expense.</li>
+        <li>Groups still active after two weeks.</li>
+      </ul></div>
+    </div>
+  </div>
+  <div class="footer"><span>SplitByVoice · Voice it and Split it</span><span>8</span></div>
+</section>
+
+<!-- 9. Close -->
+<section class="slide">
+  <div class="kicker">Summary</div>
+  <h1>Voice it, and split it</h1>
+  <div class="cols c2">
+    <div>
+      <ul>
+        <li><b>Problem:</b> logging shared expenses means typing seven fields, so people delay it and argue later; English-first apps don’t fit how many Indians speak.</li>
+        <li><b>Users:</b> friends on trips, flatmates, families and office groups, starting with Tamil and Tanglish speakers.</li>
+        <li><b>Product:</b> say one sentence, check the filled-in form, confirm. Works today, on-device, in about a second on a laptop GPU.</li>
+        <li><b>Depends on:</b> speech quality for Indian languages, compute for the model, and a backend for shared groups, each with a mitigation in place or planned.</li>
+        <li><b>Next:</b> hosted version with shared groups, then a pilot with real friend groups.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h2>Try it</h2>
+      <p><b>Code:</b> github.com/balasubramaniansivabalan-star/SplitByVoice</p>
+      <p><b>Run locally:</b> install the requirements, then <b>python app.py</b> and open http://127.0.0.1:8000. Tap the mic, speak, tap Stop.</p>
+      <p><b>Speech:</b> open-source Whisper on-device by default; Wispr Flow API supported with an API key.</p>
+    </div>
+  </div>
+  <div class="footer"><span>SplitByVoice · Voice it and Split it</span><span>9</span></div>
+</section>
+
+</body>
+</html>
