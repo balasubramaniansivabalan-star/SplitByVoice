@@ -1,0 +1,12 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Secrets / local config (copy .env.example to .env)
+.env
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

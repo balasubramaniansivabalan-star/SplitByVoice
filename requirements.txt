@@ -1,0 +1,12 @@
+# Local open-source speech-to-text (Whisper via CTranslate2).
+# faster-whisper is installed with --no-deps because its optional deps (av, onnxruntime)
+# have no Python 3.15 builds yet and are not needed here:
+#   pip install --no-deps faster-whisper==1.2.1
+#   pip install -r requirements.txt
+ctranslate2>=4.5
+tokenizers
+huggingface_hub
+tqdm
+numpy
+# GPU (NVIDIA) acceleration on Windows; skip on CPU-only machines.
+nvidia-cublas-cu12
