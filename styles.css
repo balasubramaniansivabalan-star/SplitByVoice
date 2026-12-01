@@ -104,3 +104,37 @@ p { line-height:1.55; }
 .ppt-expense-panel .ppt-review-input[readonly] { background:#fafafa; cursor:default; }
 .ppt-expense-actions { position:absolute; left:0; right:0; bottom:clamp(12px, 1.4vw, 22px); display:flex; justify-content:center; align-items:center; }
 .ppt-expense-actions .ppt-review-cancel { right:9%; }
+
+/* Group detail (slide design): summary box, Activity/Balance tabs, expense rows */
+.ppt-detail { position:absolute; top:28%; left:7%; width:86%; bottom:15%; display:flex; flex-direction:column; font-family:Arial, sans-serif; color:#111; }
+.ppt-detail-summary { position:relative; flex:0 0 auto; padding:clamp(8px, .9vw, 14px) clamp(12px, 1.6vw, 24px); border:2px dashed #0f2233; border-radius:clamp(14px, 1.6vw, 24px); background:#f1f1f1; font-size:clamp(15px, 1.6vw, 26px); line-height:1.4; }
+.ppt-detail-name { font-weight:700; }
+.ppt-settle { position:absolute; right:clamp(10px, 1.4vw, 20px); bottom:clamp(6px, .8vw, 12px); width:clamp(96px, 10.5vw, 160px); aspect-ratio:860 / 300; padding:0; overflow:hidden; background:transparent; }
+.ppt-settle img { position:absolute; left:-19.8%; top:0; width:139.5%; transform:translateY(-33.3%); }
+.ppt-settle:hover { filter:brightness(.96); transform:translateY(-1px); }
+.ppt-detail-tabs { flex:0 0 auto; display:flex; gap:clamp(24px, 3.5vw, 54px); margin:clamp(10px, 1.4vw, 20px) 0 clamp(6px, .8vw, 12px) 1%; }
+.ppt-detail-tab { padding:0; background:transparent; color:#111; font-family:Arial, sans-serif; font-size:clamp(16px, 1.75vw, 28px); font-weight:700; }
+.ppt-detail-tab.active { text-decoration:underline; text-underline-offset:4px; }
+.ppt-detail-list { flex:1 1 auto; min-height:0; overflow-y:auto; display:flex; flex-direction:column; gap:clamp(8px, 1vw, 16px); padding:clamp(6px, .8vw, 12px) 1%; }
+.ppt-activity-row { display:grid; grid-template-columns:clamp(64px, 7vw, 110px) 1fr auto; align-items:start; column-gap:clamp(8px, 1vw, 16px); font-size:clamp(15px, 1.6vw, 26px); }
+.ppt-balance-row { grid-template-columns:1fr auto; }
+.ppt-activity-sub { margin-top:.35em; font-size:.68em; color:#111; }
+.ppt-activity-amount { text-align:right; white-space:nowrap; }
+.ppt-expense-panel .ppt-review-transcript { flex:0 0 auto; min-height:2.6em; max-height:4.6em; padding:.3em .6em; border-width:2.5px; font-size:clamp(12px, 1.05vw, 17px); }
+
+/* Friends screen (slide design) */
+.ppt-friends { position:absolute; top:28%; left:11%; width:78%; bottom:8%; display:flex; flex-direction:column; gap:clamp(10px, 1.6vw, 26px); overflow-y:auto; font-family:Arial, sans-serif; color:#111; font-size:clamp(16px, 1.85vw, 30px); }
+.ppt-friend-total { margin-bottom:clamp(0px, .3vw, 4px); }
+.ppt-friend-row { display:grid; grid-template-columns:42% 1fr; align-items:baseline; }
+
+/* Profile screen (slide design) */
+.ppt-profile { position:absolute; top:28%; left:11%; width:80%; bottom:8%; display:flex; flex-direction:column; align-items:flex-start; gap:clamp(8px, 1.3vw, 20px); overflow-y:auto; font-family:Arial, sans-serif; color:#111; font-size:clamp(16px, 1.85vw, 30px); }
+.ppt-profile-name { padding:0 .15em; border:0; border-bottom:2px dashed transparent; background:transparent; color:#111; font-family:Arial, sans-serif; font-size:inherit; }
+.ppt-profile-name:hover, .ppt-profile-name:focus { border-bottom-color:#5c49a8; outline:none; }
+.ppt-profile-help { color:#10a64a; font-weight:700; }
+.ppt-profile-links { list-style:none; margin:0; padding:0 0 0 7%; display:flex; flex-direction:column; gap:clamp(6px, 1vw, 16px); }
+.ppt-profile-version { color:#555; font-size:.8em; }
+.ppt-profile-logout { padding:0; background:transparent; color:#111; font-family:Arial, sans-serif; font-size:inherit; font-weight:700; }
+.ppt-profile-logout:hover { color:#c0392b; text-decoration:underline; }
+.ppt-profile-links a { color:#111; text-decoration:none; }
+.ppt-profile-links a:hover, .ppt-profile-links a:focus { color:#5c49a8; text-decoration:underline; }

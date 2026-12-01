@@ -25,20 +25,41 @@ def load_env_file():
 
 
 def stt_provider():
-    """'local' (default): free open-source Whisper on this machine. 'wispr': Wispr Flow API."""
+    """'local' (default): free open-source Whisper on this machine. 'wispr': Wispr Flow API.
+    'browser': no server-side speech; the page uses the browser's own speech recognition."""
     return os.environ.get("STT_PROVIDER", "local").strip().lower()
 
 
 _local_stt = None
+_local_stt_error = None
 
 
 def get_local_stt():
-    global _local_stt
-    if _local_stt is None:
+    """Import the local Whisper module, or return None (and remember why) if it isn't installed.
+    The app must still start without it: the browser then falls back to its own speech recognition."""
+    global _local_stt, _local_stt_error
+    if _local_stt is None and _local_stt_error is None:
         os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
-        import stt  # heavy import (CTranslate2/Whisper), only when the local provider is used
-        _local_stt = stt
+        try:
+            import stt  # heavy import (CTranslate2/Whisper), only when the local provider is used
+            _local_stt = stt
+        except Exception as err:  # ImportError, missing DLLs, ...
+            _local_stt_error = str(err) or err.__class__.__name__
     return _local_stt
+
+
+def server_stt_status():
+    """(available, reason) for server-side transcription. Never raises."""
+    provider = stt_provider()
+    if provider == "wispr":
+        if not os.environ.get("WISPR_API_KEY"):
+            return False, "WISPR_API_KEY not set"
+        return True, ""
+    if provider == "local":
+        if get_local_stt() is None:
+            return False, f"local Whisper not installed ({_local_stt_error})"
+        return True, ""
+    return False, "server speech-to-text disabled (STT_PROVIDER=browser)"
 
 
 class AppHandler(SimpleHTTPRequestHandler):
@@ -61,7 +82,9 @@ class AppHandler(SimpleHTTPRequestHandler):
         # Lets the front end detect that the transcription server is available
         # (on static hosting such as GitHub Pages this route doesn't exist, so it uses browser speech).
         if self.path.split("?")[0] == "/api/health":
-            return self.send_json(200, {"ok": True, "provider": stt_provider()})
+            available, reason = server_stt_status()
+            # stt=False tells the page to use the browser's speech recognition instead.
+            return self.send_json(200, {"ok": True, "provider": stt_provider(), "stt": available, "reason": reason})
         return super().do_GET()
 
     def do_POST(self):
@@ -80,6 +103,9 @@ class AppHandler(SimpleHTTPRequestHandler):
 
         if stt_provider() == "wispr":
             return self.transcribe_with_wispr(audio)
+        available, reason = server_stt_status()
+        if not available:
+            return self.send_json(503, {"error": f"Server speech-to-text is not available: {reason}"})
         try:
             language = body.get("language") if isinstance(body.get("language"), str) else None
             return self.send_json(200, get_local_stt().transcribe(audio, language))
@@ -126,26 +152,28 @@ class ExclusiveServer(ThreadingHTTPServer):
         super().server_bind()
 
 
-def start_server(preferred_port):
+def start_server(host, preferred_port):
     for port in range(preferred_port, preferred_port + 10):
         try:
-            return ExclusiveServer(("127.0.0.1", port), AppHandler), port
+            return ExclusiveServer((host, port), AppHandler), port
         except OSError:
             print(f"Port {port} is already in use (another server is running) - trying {port + 1}")
     raise SystemExit("No free port found. Stop the other servers and try again.")
 
 
 if __name__ == "__main__":
-    load_env_file()
-    if stt_provider() == "wispr":
+    load_env_file()  # optional: the app starts fine without a .env file
+    available, reason = server_stt_status()
+    if available and stt_provider() == "wispr":
         print("Speech-to-text: Wispr Flow API")
-        if not os.environ.get("WISPR_API_KEY"):
-            print("Warning: WISPR_API_KEY is not set - transcription will fail until you add it to .env")
-    else:
+    elif available:
         print("Speech-to-text: local Whisper (open source) - loading model in the background...")
         get_local_stt().preload()
-    server, port = start_server(int(os.environ.get("PORT", "8000")))
-    print(f"SplitByVoice running at http://127.0.0.1:{port}")
+    else:
+        print(f"Speech-to-text: browser speech recognition ({reason}). Use Chrome or Edge.")
+    host = os.environ.get("HOST", "127.0.0.1")  # Docker sets HOST=0.0.0.0
+    server, port = start_server(host, int(os.environ.get("PORT", "8000")))
+    print(f"SplitByVoice running at http://localhost:{port}")
     try:
         server.serve_forever()
     except KeyboardInterrupt:

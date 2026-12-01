@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SplitByVoice · User Guide</title>
+    <style>
+      :root { --ink:#111; --muted:#555; --purple:#5c49a8; --green:#10a64a; --red:#d23c3c; --line:#d7d7d7; }
+      * { box-sizing:border-box; }
+      body { margin:0; background:#fff; color:var(--ink); font-family:Arial, sans-serif; line-height:1.55; }
+      .page { width:min(760px, 92vw); margin:24px auto 60px; padding:clamp(20px, 4vw, 44px); border:1px solid var(--line); border-radius:36px; box-shadow:0 9px 20px rgba(0,0,0,.15); }
+      header { text-align:center; }
+      header img { width:min(220px, 50%); height:auto; }
+      h1 { margin:8px 0 4px; font-size:clamp(24px, 3.2vw, 32px); }
+      header p { margin:0; color:var(--muted); }
+      nav.toc { margin:24px 0 8px; padding:14px 18px; border:2px dashed #0f2233; border-radius:18px; background:#f1f1f1; }
+      nav.toc ol { margin:6px 0 0; padding-left:22px; }
+      nav.toc a { color:var(--purple); }
+      h2 { margin:34px 0 8px; font-size:clamp(19px, 2.3vw, 24px); color:var(--purple); }
+      .say { margin:10px 0; padding:10px 14px; border:3px dotted #0f2233; border-radius:14px; font-style:italic; }
+      .tip { margin:12px 0; padding:10px 14px; border-left:4px solid var(--green); background:#f2fbf5; }
+      dl { display:grid; grid-template-columns:max-content 1fr; gap:6px 16px; }
+      dt { font-weight:700; } dd { margin:0; }
+      .good { color:var(--green); font-weight:700; } .bad { color:var(--red); font-weight:700; }
+      .back { display:inline-block; margin-top:30px; padding:10px 20px; border-radius:12px; background:linear-gradient(#4c4c4e 0 38%, #05070a 52% 100%); color:#fff; font-weight:700; text-decoration:none; }
+      footer { margin-top:30px; color:var(--muted); font-size:14px; }
+      footer a { color:var(--purple); }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header>
+        <img src="ppt_assets/image1.png" alt="SplitByVoice logo" />
+        <h1>SplitByVoice User Guide</h1>
+        <p>Voice it and split it: create groups and split expenses just by speaking.</p>
+      </header>
+
+      <nav class="toc" aria-label="Contents">
+        <strong>Contents</strong>
+        <ol>
+          <li><a href="#start">Getting started</a></li>
+          <li><a href="#group">Create a group and add people</a></li>
+          <li><a href="#expense">Add an expense</a></li>
+          <li><a href="#groups">View a group's activity and balances</a></li>
+          <li><a href="#friends">See what friends owe you</a></li>
+          <li><a href="#profile">Profile and log out</a></li>
+          <li><a href="#tips">Tips for better voice recognition</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="start">1. Getting started</h2>
+      <p>Open SplitByVoice in <strong>Google Chrome</strong> or <strong>Microsoft Edge</strong> and allow microphone access when the browser asks. Use the four buttons at the bottom to move between <strong>Home</strong>, <strong>Groups</strong>, <strong>Friends</strong> and <strong>Profile</strong>.</p>
+      <p>You can speak in English, Tamil or Tanglish. Your data is saved in your browser on this device.</p>
+
+      <h2 id="group">2. Create a group and add people</h2>
+      <ol>
+        <li>On <strong>Home</strong>, tap the <strong>Wispr mic</strong> button (or tap <strong>Add Group &amp; People</strong> on the Groups screen).</li>
+        <li>Speak your command, for example:
+          <div class="say">"Create Kochi Trip Group, and add Karthi, Priya and Venkat to this Group"</div>
+        </li>
+        <li>Tap <strong>Stop</strong>. SplitByVoice shows what you said under <strong>Voice Transcribe</strong> and fills in the <strong>Group Name</strong> and <strong>People Name</strong>.</li>
+        <li>Correct anything if needed, then tap <strong>Confirm</strong>. You are added to every group automatically.</li>
+      </ol>
+
+      <h2 id="expense">3. Add an expense</h2>
+      <ol>
+        <li>Tap the mic on <strong>Home</strong>, or open a group and tap <strong>Add Expense</strong>.</li>
+        <li>Say the expense, the amount, the group and who paid, for example:
+          <div class="say">"Add dinner expense of Rs. 2,000 to the Kochi Trip group. I paid the full amount, so split it equally among all 4 members."</div>
+        </li>
+        <li>Tap <strong>Stop</strong>. Check the confirmation screen: your <strong>Voice Transcribe</strong>, Expense Description, Group Name, Paid By, Split, Date, Category and Total Amount.</li>
+        <li>Edit any field if needed and tap <strong>Confirm</strong>. You are taken straight to that group's activity.</li>
+      </ol>
+      <div class="tip">Expenses are split equally among all members of the group. "Paid By" must be someone in the group (say "I paid" for yourself).</div>
+
+      <h2 id="groups">4. View a group's activity and balances</h2>
+      <p>On <strong>Groups</strong>, tap any group card to open it.</p>
+      <dl>
+        <dt>Activity</dt><dd>Every expense with its date, who paid, and whether <span class="good">you lent</span> or <span class="bad">you borrowed</span>.</dd>
+        <dt>Balance</dt><dd>What each member <span class="good">owes you</span> or what <span class="bad">you owe</span> them in this group.</dd>
+        <dt>Settle up</dt><dd>Opens the Balance tab so you can see who to pay or collect from.</dd>
+      </dl>
+
+      <h2 id="friends">5. See what friends owe you</h2>
+      <p>The <strong>Friends</strong> screen adds up your balances across all groups. It shows your overall position and, for each friend, whether they <span class="good">owe you</span> or <span class="bad">you owe</span> them.</p>
+
+      <h2 id="profile">6. Profile and log out</h2>
+      <p>On <strong>Profile</strong>, tap your name to edit it. <strong>Log Out</strong> asks for confirmation and then clears all groups and expenses saved on this device.</p>
+
+      <h2 id="tips">7. Tips for better voice recognition</h2>
+      <ul>
+        <li>Speak in a quiet place, at a normal pace, and tap <strong>Stop</strong> when you finish.</li>
+        <li>Always say the group name exactly as you created it, for example "Kochi Trip".</li>
+        <li>Say amounts clearly, for example "Rs. 2,000" or "two thousand rupees".</li>
+        <li>If something is recognised wrongly, just fix it on the confirmation screen before tapping Confirm.</li>
+      </ul>
+
+      <a class="back" href="index.html">← Back to SplitByVoice</a>
+
+      <footer>
+        Need help? <a href="mailto:balasubramanian.sivabalan@gmail.com?subject=SplitByVoice%20Support">Contact SplitByVoice Support</a> ·
+        <a href="https://www.youtube.com/watch?v=BJSGOaKkfCM" target="_blank" rel="noopener">Watch the demo and share your feedback</a>
+      </footer>
+    </main>
+  </body>
+</html>

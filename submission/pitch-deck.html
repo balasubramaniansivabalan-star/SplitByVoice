@@ -44,6 +44,15 @@
   .title .lead { font-size: 22pt; color: var(--ink); margin: 18px 0 8px; font-weight: 600; }
   .title .sub { font-size: 15pt; color: var(--muted); max-width: 9in; }
   .title .links { margin-top: 26px; font-size: 13pt; color: var(--purple); }
+  .dense h1 { font-size: 27pt; margin: 4px 0 12px; }
+  .dense p, .dense li { font-size: 12.5pt; line-height: 1.38; }
+  .dense .box li, .dense .box p, .dense .phase p { font-size: 12pt; }
+  .dense .box { padding: 14px 18px; }
+  .dense .cols { gap: 18px; }
+  .dense li { margin-bottom: 5px; }
+  .dense td, .dense th { font-size: 11pt; padding: 5px 10px; line-height: 1.32; }
+  .dense .flow div { font-size: 11pt; padding: 9px 10px; }
+  .dense .phase { margin-bottom: 9px; }
 </style>
 </head>
 <body>
@@ -53,7 +62,7 @@
   <img src="../ppt_assets/image1.png" alt="SplitByVoice logo: Voice it and Split it" />
   <div class="lead">Split group expenses by speaking: in English, Tamil or Tanglish.</div>
   <div class="sub">Say “Add dinner expense of 2,000 rupees to Kochi Trip, I paid” and SplitByVoice turns that one sentence into a saved, split expense, after you confirm it.</div>
-  <div class="links">github.com/balasubramaniansivabalan-star/SplitByVoice</div>
+  <div class="links">Live: balasubramaniansivabalan-star.github.io/SplitByVoice · Code: github.com/balasubramaniansivabalan-star/SplitByVoice</div>
 </section>
 
 <!-- 2. Problem -->
@@ -74,7 +83,7 @@
 </section>
 
 <!-- 3. Users -->
-<section class="slide">
+<section class="slide dense">
   <div class="kicker">Who it is for</div>
   <h1>People who share money in groups and would rather talk than type</h1>
   <div class="cols c3">
@@ -83,6 +92,7 @@
     <div class="box"><h2>Families and office groups</h2><ul><li>Family functions, office lunches, gifts and contributions.</li><li>Includes people who are uncomfortable typing in English.</li><li>Speaking Tamil or Tanglish is the natural way to describe it.</li></ul></div>
   </div>
   <p style="margin-top:14px"><b>First target:</b> Tamil-speaking friend groups and flatmates who already split costs informally on chat and UPI, and want a faster, fairer record.</p>
+  <p><b>How many users there could be:</b> India has about 69 million first-language Tamil speakers (Census 2011) and more than 900 million internet subscribers (TRAI, 2024). Our working estimate: if even 1 in 10 Tamil speakers with a smartphone splits group costs regularly, that is several million people in our first language alone, and each added Indian language (Hindi, Telugu, Kannada, Malayalam) opens a larger market.</p>
   <div class="footer"><span>SplitByVoice · Voice it and Split it</span><span>3</span></div>
 </section>
 
@@ -104,7 +114,7 @@
       <ul>
         <li><b>Never save silently.</b> Every voice command opens a confirmation form; every field stays editable.</li>
         <li><b>Validate against real data.</b> Unknown groups or payers who are not group members are flagged before saving.</li>
-        <li><b>Balances update instantly</b> on the Groups screen (“You are owed ₹1,350.00”).</li>
+        <li><b>Balances update instantly:</b> each group shows Activity (“You lent ₹1,500.00”) and a Balance per member; the Friends screen totals what each friend owes you across all groups.</li>
       </ul>
     </div>
   </div>
@@ -112,13 +122,13 @@
 </section>
 
 <!-- 5. How it works -->
-<section class="slide">
+<section class="slide dense">
   <div class="kicker">How it works</div>
   <h1>On-device speech-to-text, then a parser built for expenses</h1>
   <div class="flow">
     <div><b>1 · Record</b>Browser microphone captures raw audio and converts it to 16 kHz mono WAV.</div>
     <div class="arrow">→</div>
-    <div><b>2 · Transcribe</b>Open-source Whisper large-v3-turbo on the local GPU (CPU fallback). Wispr Flow API is a drop-in alternative.</div>
+    <div><b>2 · Transcribe</b>Open-source Whisper on the server (GPU, CPU fallback), Wispr Flow API, or the browser’s own speech recognition when no server engine is available.</div>
     <div class="arrow">→</div>
     <div><b>3 · Understand</b>Parser detects the intent (create group or add expense) and extracts names, amounts, payer, date and category.</div>
     <div class="arrow">→</div>
@@ -135,8 +145,8 @@
     </ul></div>
     <div class="box"><h2>Engineering choices</h2><ul>
       <li>The API key (if Wispr is used) stays on the server; the browser never sees it.</li>
-      <li>Speech provider is a setting: <b>STT_PROVIDER=local</b> or <b>wispr</b>.</li>
-      <li>No build step: plain HTML/CSS/JavaScript front end and a small Python server.</li>
+      <li>Speech provider is a setting: <b>STT_PROVIDER=local</b>, <b>wispr</b> or <b>browser</b>. A missing key or model never stops the app; it falls back to browser speech.</li>
+      <li>No build step: plain HTML/CSS/JavaScript and a standard-library Python server. <b>docker compose up</b> starts it with no keys.</li>
     </ul></div>
   </div>
   <div class="footer"><span>SplitByVoice · Voice it and Split it</span><span>5</span></div>
@@ -152,39 +162,41 @@
     <tr><td><b>Transcription speed (CPU only)</b></td><td>About 4.5 seconds per sentence with the smaller Whisper “small” model, so it still works without a GPU.</td></tr>
     <tr><td><b>Transcription accuracy (demo commands)</b></td><td>All three demo commands, including the Tanglish one, were transcribed with the right words, names and amounts.</td></tr>
     <tr><td><b>Parser test suite</b></td><td>24 of 24 test sentences pass: 12 create-group phrasings and 12 add-expense phrasings, including Tanglish and amounts said in words.</td></tr>
-    <tr><td><b>End-to-end flow</b></td><td>Voice → transcript → confirmation form → saved group / expense → updated balance, recorded in the demo video.</td></tr>
+    <tr><td><b>End-to-end flow</b></td><td>Voice → transcript → confirmation form → saved group / expense → group activity and balances → Friends totals. Shown in the demo video and on the live link.</td></tr>
     <tr><td><b>Privacy</b></td><td>With the local model, audio is processed on the device; nothing is sent to a cloud speech service and there is no per-minute cost.</td></tr>
   </table>
   <div class="footer"><span>SplitByVoice · Voice it and Split it</span><span>6</span></div>
 </section>
 
 <!-- 7. Dependencies -->
-<section class="slide">
+<section class="slide dense">
   <div class="kicker">What it depends on</div>
-  <h1>Dependencies and risks, with what we do about each</h1>
+  <h1>What it depends on, and what happens if it gets costly or stops</h1>
   <table>
     <tr><th style="width:26%">Depends on</th><th style="width:37%">Risk</th><th>Mitigation</th></tr>
     <tr><td><b>Speech-to-text quality for Tamil and Tanglish</b></td><td>Whisper’s Tamil accuracy is good but not perfect; Tanglish can come back in Tamil script or with odd spellings (“pannan” vs “pandan”).</td><td>Language can be pinned (STT_LANGUAGE); parser accepts spelling variants; Wispr Flow API or Indic-specialised models (AI4Bharat IndicConformer, Sarvam) can be swapped in.</td></tr>
     <tr><td><b>Compute for the model</b></td><td>Fast results need a GPU; CPU is ~4.5 s per sentence.</td><td>Automatic GPU → CPU fallback; for hosting, one shared GPU server or a hosted speech API.</td></tr>
-    <tr><td><b>Wispr Flow API access</b></td><td>API keys need organisation approval, which we did not get in time.</td><td>Integration is already built behind a setting; the app runs fully on the open-source model meanwhile.</td></tr>
-    <tr><td><b>Rule-based understanding</b></td><td>Unusual phrasings may miss a field.</td><td>Confirmation form is always editable; next step is an LLM fallback when the rules are unsure.</td></tr>
+    <tr><td><b>Wispr Flow API (optional)</b></td><td>Needs approval and may charge per minute; it could change price or shut down.</td><td>Built behind a setting. If it gets costly or stops, set STT_PROVIDER to local Whisper (free, open source) or browser speech; no code change.</td></tr>
+    <tr><td><b>Browser speech recognition (live link)</b></td><td>Chrome/Edge send audio to the browser maker’s cloud; free today but outside our control, and missing in some browsers.</td><td>Used only when no server engine exists. The Docker/server version can run Whisper itself, so the live link can move to it if that service changes.</td></tr>
+    <tr><td><b>Rule-based understanding (no AI model needed)</b></td><td>Unusual phrasings may miss a field.</td><td>Runs in the browser at zero cost. The form is always editable; an LLM would be called only when the rules are unsure, keeping LLM cost small.</td></tr>
     <tr><td><b>Browser and storage</b></td><td>Mic needs HTTPS when hosted; data is in one browser (localStorage), so groups are not yet shared between friends.</td><td>HTTPS hosting and a small backend with accounts and sync are the first launch milestones.</td></tr>
   </table>
   <div class="footer"><span>SplitByVoice · Voice it and Split it</span><span>7</span></div>
 </section>
 
 <!-- 8. Launch plan -->
-<section class="slide">
+<section class="slide dense">
   <div class="kicker">Launch plan</div>
   <h1>From hackathon prototype to friend groups actually using it</h1>
   <div class="cols c2">
     <div>
       <div class="phase"><h2>Phase 0 · Now <span class="tag">done</span></h2><p>Working prototype: voice create-group and add-expense in English, Tamil and Tanglish; on-device Whisper; balances. Code public on GitHub.</p></div>
-      <div class="phase"><h2>Phase 1 · Next 4–6 weeks</h2><p>Host over HTTPS with a shared speech server. Accounts and sync so every member sees the same group. Unequal splits and “split between me and Karthi”. Settle-up screen.</p></div>
+      <div class="phase"><h2>Phase 1 · Next 4–6 weeks</h2><p>Accounts and sync so every member sees the same group. Unequal splits and “split between me and Karthi”. Record settle-up payments.</p></div>
       <div class="phase"><h2>Phase 2 · Pilot (following 4 weeks)</h2><p>5–10 real friend groups, flatmates and hostel rooms in Tamil Nadu. Weekly feedback calls; fix the phrasings people really use.</p></div>
+      <div class="phase"><h2>How we reach first users</h2><p>Share the live link in our own WhatsApp trip and flat groups; demos in college hostels and clubs in Chennai and Coimbatore; short Tamil/Tanglish demo videos on YouTube and Instagram Reels; travel and trekking communities that run group trips.</p></div>
     </div>
     <div>
-      <div class="phase"><h2>Phase 3 · Grow</h2><p>Installable mobile web app (PWA), UPI settle-up links, Tamil-script interface, then more Indian languages (Hindi, Telugu, Kannada, Malayalam).</p></div>
+      <div class="phase"><h2>Phase 3 · Grow</h2><p>Built-in growth: every new group invites its members, so each user brings 3–5 more. Then an installable mobile web app (PWA), UPI settle-up links, a Tamil-script interface, and more Indian languages.</p></div>
       <div class="box" style="margin-top:6px"><h2>How we will measure the pilot</h2><ul>
         <li>Share of expenses logged by voice instead of typing.</li>
         <li>Fields corrected per expense on the confirmation form.</li>
@@ -204,17 +216,18 @@
     <div>
       <ul>
         <li><b>Problem:</b> logging shared expenses means typing seven fields, so people delay it and argue later; English-first apps don’t fit how many Indians speak.</li>
-        <li><b>Users:</b> friends on trips, flatmates, families and office groups, starting with Tamil and Tanglish speakers.</li>
+        <li><b>Users:</b> friends on trips, flatmates, families and office groups, starting with Tamil and Tanglish speakers (about 69 million first-language Tamil speakers in India).</li>
         <li><b>Product:</b> say one sentence, check the filled-in form, confirm. Works today, on-device, in about a second on a laptop GPU.</li>
-        <li><b>Depends on:</b> speech quality for Indian languages, compute for the model, and a backend for shared groups, each with a mitigation in place or planned.</li>
+        <li><b>Depends on:</b> a speech-to-text engine (Whisper, Wispr or browser, swappable with one setting, so no single provider can stop the app) and, later, a backend for shared groups.</li>
         <li><b>Next:</b> hosted version with shared groups, then a pilot with real friend groups.</li>
       </ul>
     </div>
     <div class="box">
       <h2>Try it</h2>
       <p><b>Code:</b> github.com/balasubramaniansivabalan-star/SplitByVoice</p>
-      <p><b>Run locally:</b> install the requirements, then <b>python app.py</b> and open http://127.0.0.1:8000. Tap the mic, speak, tap Stop.</p>
-      <p><b>Speech:</b> open-source Whisper on-device by default; Wispr Flow API supported with an API key.</p>
+      <p><b>Live:</b> balasubramaniansivabalan-star.github.io/SplitByVoice (Chrome or Edge)</p>
+      <p><b>Run:</b> <b>docker compose up --build</b>, then open http://localhost:8000. No API keys needed. Tap the mic, speak, tap Stop.</p>
+      <p><b>Speech:</b> browser speech by default in Docker; open-source Whisper or Wispr Flow API by setting STT_PROVIDER.</p>
     </div>
   </div>
   <div class="footer"><span>SplitByVoice · Voice it and Split it</span><span>9</span></div>

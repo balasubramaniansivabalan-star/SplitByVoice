@@ -1,0 +1,17 @@
+# Start the app with one command:   docker compose up --build
+# Then open http://localhost:8000   (no API keys or .env file needed)
+services:
+  splitbyvoice:
+    build:
+      context: .
+      args:
+        INSTALL_WHISPER: ${INSTALL_WHISPER:-false}
+    ports:
+      - "8000:8000"
+    environment:
+      # browser (default) = speech recognition in Chrome/Edge, no key needed
+      # local             = open-source Whisper in the container (build with INSTALL_WHISPER=true)
+      # wispr             = Wispr Flow API (needs WISPR_API_KEY; without it the app falls back to browser speech)
+      STT_PROVIDER: ${STT_PROVIDER:-browser}
+      WISPR_API_KEY: ${WISPR_API_KEY:-}
+    restart: unless-stopped
